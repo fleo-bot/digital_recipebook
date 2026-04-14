@@ -1,0 +1,46 @@
+﻿@model List<activity3_recipebook.Models.RecipeModel>
+<!-- Hero -->
+<div class="hero">
+    <div class="container">
+        <h1>🍳 Filipino <span>Recipe Book</span></h1>
+        <p class="lead mt-3">Discover authentic Filipino recipes passed down through generations</p>
+        <a href="/Home/Submit" class="btn btn-submit mt-3 px-4 fw-bold">Submit Your Recipe</a>
+    </div>
+</div>
+
+<!-- Categories -->
+<div class="container my-5">
+    <h3 class="fw-bold text-center mb-4">Browse by Category</h3>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/Home/Category?name=Filipino" class="category-btn text-decoration-none">🍖 Filipino</a>
+        <a href="/Home/Category?name=Dessert" class="category-btn text-decoration-none">🍮 Desserts</a>
+        <a href="/Home/Category?name=Rice" class="category-btn text-decoration-none">🍚 Rice</a>
+    </div>
+</div>
+
+<!-- Recipes Grid -->
+<div class="container my-5">
+    <h3 class="fw-bold text-center mb-4">All Recipes</h3>
+    <div class="row">
+        @foreach (var recipe in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card recipe-card shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <div style="font-size: 4rem;">@recipe.Emoji</div>
+                        <h5 class="fw-bold mt-2">@recipe.Title</h5>
+                        <p class="text-muted small">@recipe.Description</p>
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <span class="badge @(recipe.Difficulty == "Easy" ? "badge-easy" : recipe.Difficulty == "Medium" ? "badge-medium" : "badge-hard") text-white">
+                                @recipe.Difficulty
+                            </span>
+                            <span class="badge bg-secondary">@recipe.Time</span>
+                            <span class="badge bg-dark">@recipe.Category</span>
+                        </div>
+                        <a href="/Home/Details/@recipe.Id" class="btn btn-danger btn-sm px-4">View Recipe</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

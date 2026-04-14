@@ -1,0 +1,54 @@
+﻿@model activity3_recipebook.Models.RecipeModel
+
+<div class="container my-5">
+    <a href="/Home/Index" class="btn btn-outline-danger mb-4">Back to Recipes</a>
+
+    <div class="card shadow border-0 rounded-4 p-4">
+        <div class="text-center mb-4">
+            <div style="font-size: 5rem;">@Model?.Emoji</div>
+            <h2 class="fw-bold">@Model?.Title</h2>
+            <p class="text-muted">@Model?.Description</p>
+            <div class="d-flex justify-content-center gap-2">
+                <span class="badge bg-danger">@Model?.Category</span>
+                <span class="badge bg-warning text-dark">@Model?.Difficulty</span>
+                <span class="badge bg-secondary">@Model?.Time</span>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- Ingredients -->
+            <div class="col-md-5">
+                <div class="card bg-light border-0 p-4 rounded-4">
+                    <h4 class="fw-bold mb-3">Ingredients</h4>
+                    <ul class="list-group list-group-flush">
+                        @if (Model?.Ingredients != null)
+                        {
+                            @foreach (var ingredient in Model.Ingredients)
+                            {
+                                <li class="list-group-item bg-transparent">
+                                    ✅ @ingredient
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Steps -->
+            <div class="col-md-7">
+                <div class="card border-0 p-4 rounded-4">
+                    <h4 class="fw-bold mb-3">How to Cook</h4>
+                    <ol class="list-group list-group-numbered">
+                        @if (Model?.Steps != null)
+                        {
+                            @foreach (var step in Model.Steps)
+                            {
+                                <li class="list-group-item border-0 py-2">@step</li>
+                            }
+                        }
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

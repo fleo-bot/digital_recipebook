@@ -1,0 +1,32 @@
+﻿@model List<activity3_recipebook.Models.RecipeModel>
+
+<div class="container my-5">
+    <h2 class="fw-bold text-center mb-2">@ViewBag.CategoryName Recipes</h2>
+    <p class="text-center text-muted mb-5">Browse all @ViewBag.CategoryName dishes</p>
+
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var recipe in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card recipe-card shadow h-100">
+                        <div class="card-body text-center p-4">
+                            <div style="font-size: 4rem;">@recipe.Emoji</div>
+                            <h5 class="fw-bold mt-2">@recipe.Title</h5>
+                            <p class="text-muted small">@recipe.Description</p>
+                            <a href="/Home/Details/@recipe.Id" class="btn btn-danger btn-sm px-4">View Recipe</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center mt-5">
+                <h4 class="text-muted">No recipes found in this category.</h4>
+                <a href="/Home/Index" class="btn btn-danger mt-3">Back to All Recipes</a>
+            </div>
+        }
+    </div>
+</div>
